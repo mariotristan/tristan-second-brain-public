@@ -23,6 +23,7 @@ RAG retrieves passages from a large document set to answer a question. A second 
 | `examples/settings.example.json` | Claude Code settings showing permission and hook patterns, with placeholders |
 | `claude/skills/kb` | Example skill: write a KB article after a debugging session |
 | `claude/skills/second-brain-gather` | Skill that walks an agent through gathering, trimming and checking |
+| `claude/skills/restore-workstation` | Skill that walks an agent through restoring a machine from your snapshot: order of work, traps, verification, report format |
 
 ## Use it
 
