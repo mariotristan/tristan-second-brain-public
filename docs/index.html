@@ -146,7 +146,7 @@ footer a{color:var(--ice)}
 <header class="top">
   <nav aria-label="Primary">
     <a class="brand" href="#top"><i></i><span>Second Brain</span></a>
-    <div class="links"><a href="#why">Why</a><a href="#gather">Gather</a><a href="#restore">Restore</a><a href="#start">Start</a></div>
+    <div class="links"><a href="#why">Why</a><a href="#gather">Gather</a><a href="#restore">Restore</a><a href="#machine">New machine</a><a href="#start">Start</a></div>
   </nav>
 </header>
 
@@ -335,8 +335,29 @@ would copy/copied: 5, skipped: 0, flagged: 1</pre>
       <div class="row" role="row"><b role="cell">Kiro</b><span role="cell"><code>~/.kiro/steering/*.md</code></span><span role="cell"><code>.kiro/steering/*.md</code></span></div>
       <div class="row" role="row"><b role="cell">Claude on the web</b><span role="cell">Settings &gt; Profile preferences</span><span role="cell">Project instructions</span></div>
     </div>
-    <p class="sub" style="margin-top:18px">Restoring a whole machine? Install the <code>restore-workstation</code> skill and ask your agent to restore from your snapshot. It covers the order of work, files that must not be copied blindly, how to verify each step, and how to keep a restoration report.</p>
+    <p class="sub" style="margin-top:18px">Moving to a whole new machine? Jump to <a href="#machine" style="color:var(--ice)">Restore a new machine</a>.</p>
     <p class="sub" style="margin-top:10px">Paths were correct when written (2026-11). The repo's restore guide covers more tools and how to re-create hooks and permissions elsewhere.</p>
+  </section>
+
+  <section class="wrap reveal" id="machine" aria-labelledby="h-machine">
+    <h2 id="h-machine">Restore a <em>new machine</em></h2>
+    <p class="sub">A backup only counts once you have restored from it. The <code>restore-workstation</code> skill turns your snapshot into a guided rebuild that any agent can run, and it records what it did.</p>
+    <div class="grid">
+      <div class="card"><h3>The right order</h3><p>Tools, shell, editor, agent settings, skills, memory, logins, then repos. Each step is checked before the next one starts.</p></div>
+      <div class="card"><h3>Traps it knows</h3><p>Old shell files with harmful or broken lines, paths that still name the previous username, hooks that call missing scripts, and plugins whose APIs changed.</p></div>
+      <div class="card"><h3>Verify, don't assume</h3><p>It runs a check for every claim, says plainly what it did not test, and never writes a secret into the repo or the report.</p></div>
+      <div class="card"><h3>A restoration report</h3><p>Installed, configured, cloned, skipped on purpose, and a checklist of what is still open. Every decision gets a date and a reason.</p></div>
+    </div>
+    <div class="term">
+      <div class="bar"><i></i><i></i><i></i></div>
+<pre tabindex="0" aria-label="Install the restore skill"><span class="c"># Claude Code: copy the skill into your skills folder</span>
+<span class="p">$</span> cp -R claude/skills/restore-workstation ~/.claude/skills/
+
+<span class="c"># Then, on the new machine, tell your agent:</span>
+<span class="c">#   "Restore my setup from my second-brain repo onto this new Mac."</span>
+<span class="c">#   "Review my dotfiles first and tell me what is unsafe to copy."</span></pre>
+    </div>
+    <p class="sub" style="margin-top:14px">Other agents: copy the skill's <code>SKILL.md</code> into that tool's skills or rules folder, as in the table above.</p>
   </section>
 
   <section class="wrap reveal" aria-labelledby="h-6">
